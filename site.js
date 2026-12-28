@@ -61,36 +61,37 @@
   const homeTitle = document.title;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(done => setTimeout(done, ms));
-  const viewFor = hash => views.find(v => '#' + v.id === hash);
+  const viewFor = hash => views.find(v => '#' + v.id === hash) || null;
   let current = null;   // the open page, or null for the garage
-  let homeY = 0;        // where the garage was scrolled to
+  const kept = new Map(); // where the garage and the games wall were scrolled to
+  const games = new Set([...document.querySelectorAll('.hub a')].map(a => a.hash.slice(1)));
   let turn = 0;         // the newest change wins if someone taps quickly
   history.scrollRestoration = 'manual';
 
   function show(view, hash) {
-    if (!current && view) homeY = scrollY;
     const from = current;
+    kept.set(from, scrollY);
     current = view || null;
     document.querySelector('.cars').classList.remove('swap'); // no fade when coming back
     main.classList.toggle('in', !!view);
     views.forEach(v => v.classList.toggle('on', v === view));
     document.title = view ? view.querySelector('h2').textContent + ' | Strix' : homeTitle;
-    const area = !view ? '' : view.id === 'games' || view.id === 'setup' ? view.id : 'projects';
+    const area = !view ? '' : games.has(view.id) ? 'games' : view.id === 'games' || view.id === 'setup' ? view.id : 'projects';
     links.forEach(a => {
       if (a.hash === '#' + area) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
     document.documentElement.style.scrollBehavior = 'auto';
-    if (view) {
+    // Going back to a wall of tiles returns to the tile you came from
+    const wall = !view ? document.querySelector('main > .bays') : view.id === 'games' && from && games.has(from.id) ? view : null;
+    if (from !== view && wall && hash !== '#top') {
+      const tile = wall.querySelector(`a[href="#${from.id}"]`) || (!view && wall.querySelector('a[href="#games"]'));
+      const y = kept.get(view || null);
+      if (y) scrollTo(0, y); else tile.scrollIntoView({ block: 'center' });
+      tile.focus({ preventScroll: true });
+    } else if (view || from) {
       scrollTo(0, 0);
-      if (from !== view) view.querySelector('h2').focus({ preventScroll: true });
-    } else if (from) {
-      if (hash === '#top') scrollTo(0, 0);
-      else {
-        const tile = document.querySelector(`.bays a[href="#${from.id}"]`);
-        scrollTo(0, homeY || document.getElementById('projects').offsetTop);
-        tile.focus({ preventScroll: homeY > 0 });
-      }
+      if (view && from !== view) view.querySelector('h2').focus({ preventScroll: true });
     }
     document.documentElement.style.scrollBehavior = '';
     progress();
@@ -141,8 +142,8 @@
   }
 
   let tapped = null;
-  document.querySelector('.bays').addEventListener('click', e => {
-    const a = e.target.closest('a');
+  main.addEventListener('click', e => {
+    const a = e.target.closest('a.led');
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) tapped = a;
   });
   addEventListener('hashchange', () => {
@@ -151,7 +152,6 @@
     tapped = null;
     go(location.hash, tile);
   });
-  document.querySelector('.brand').addEventListener('click', () => { if (current) homeY = 0; });
 
   // The strip under the header shows how far down the page you are
   let queued = false;
