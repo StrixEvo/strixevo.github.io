@@ -24,6 +24,7 @@
   hero.querySelector('.picker').addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!button) return;
+    hero.querySelector('.cars').classList.add('swap');
     hero.querySelectorAll('.cars > *, .infos > *').forEach(el => el.classList.toggle('on', el.dataset.kit === button.dataset.kit));
     hero.querySelectorAll('.picker button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   });
@@ -70,6 +71,7 @@
     if (!current && view) homeY = scrollY;
     const from = current;
     current = view || null;
+    document.querySelector('.cars').classList.remove('swap'); // no fade when coming back
     main.classList.toggle('in', !!view);
     views.forEach(v => v.classList.toggle('on', v === view));
     document.title = view ? view.querySelector('h2').textContent + ' | Strix' : homeTitle;
