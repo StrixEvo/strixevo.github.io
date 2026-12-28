@@ -73,6 +73,8 @@
     kept.set(from, scrollY);
     current = view || null;
     document.querySelector('.cars').classList.remove('swap'); // no fade when coming back
+    const opening = view && view.querySelector('.scene > img');
+    if (opening) { opening.fetchPriority = 'high'; opening.loading = 'eager'; } // the first thing seen, so don't wait
     main.classList.toggle('in', !!view);
     views.forEach(v => v.classList.toggle('on', v === view));
     document.title = view ? view.querySelector('h2').textContent + ' | Strix' : homeTitle;
