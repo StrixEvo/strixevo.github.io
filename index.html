@@ -3,135 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strix: game worlds, mods and Windows tools</title>
-<meta name="description" content="Projects and games by Strix: the zombie game Sector Breach, car mods for BeamNG and Assetto Corsa, and free Windows tools.">
-<meta name="theme-color" content="#17232f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3f5f2'/%3E%3Cpath d='M16 16 25 7' stroke='%23ee4422' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2317232f'/%3E%3C/svg%3E">
+<title>Strix: game worlds, car mods and Windows tools</title>
+<meta name="description" content="Projects and games by Strix: the zombie game Sector Breach, car mods for BeamNG and Assetto Corsa, a Welsh folklore game and free Windows tools.">
+<link rel="canonical" href="https://strixevo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://strixevo.github.io/">
+<meta property="og:title" content="Strix: game worlds, car mods and Windows tools">
+<meta property="og:description" content="Projects and games by Strix: the zombie game Sector Breach, car mods for BeamNG and Assetto Corsa, a Welsh folklore game and free Windows tools.">
+<meta property="og:image" content="https://strixevo.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Demon BMW M4 in a dark garage lit by coloured strip lights">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira+Semi+Condensed:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to projects</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <img class="hero-img" src="img/breach-gate.webp" width="1920" height="1080" alt="A guarded camp gate at dusk, with a burning barrel in front and red lights on the watchtowers" fetchpriority="high">
-  <nav aria-label="Main">
+<header class="bar">
+  <a class="brand" href="#top">Strix</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="#games">Games</a>
+    <a href="#setup">Setup</a>
     <a href="https://github.com/StrixEvo">GitHub</a>
+    <div class="lights" role="group" aria-label="Light colour">
+      <button type="button" data-lights="rainbow" aria-pressed="true" aria-label="Rainbow"></button>
+      <button type="button" data-lights="ice" aria-pressed="false" aria-label="Ice blue"></button>
+      <button type="button" data-lights="pink" aria-pressed="false" aria-label="Pink"></button>
+      <button type="button" data-lights="acid" aria-pressed="false" aria-label="Acid green"></button>
+    </div>
   </nav>
-  <div class="hero-text">
-    <h1>Strix</h1>
-    <p>I make game worlds, car mods and small Windows tools. This is what I'm working on, and what I play when I'm not.</p>
-  </div>
 </header>
 
-<main>
-  <section id="projects" aria-labelledby="projects-h">
-    <h2 id="projects-h">Projects</h2>
-
-    <article class="project">
-      <div class="copy">
-        <h3>Sector Breach</h3>
-        <p>A zombie survival game, in progress. It has three maps: a military camp to learn in, a coastal city, and an open world of farms, forest and a quarry. The worlds are being built in Blender first, then they move to Unreal Engine 5.</p>
-        <p>The picture at the top of this page is the camp's main gate.</p>
-      </div>
-      <div class="shots breach">
-        <figure class="a"><img loading="lazy" src="img/breach-city.webp" width="1600" height="900" alt="Aerial view of a coastal city with rivers, bridges and mountains behind"><figcaption>Sector 07, the city map</figcaption></figure>
-        <figure class="b"><img loading="lazy" src="img/breach-zombie.webp" width="700" height="900" alt="Blocky zombie soldier in a torn camouflage uniform and helmet"><figcaption>Outpost guard</figcaption></figure>
-        <figure class="c"><img loading="lazy" src="img/breach-quarry.webp" width="960" height="540" alt="Quarry with conveyor belts, gravel heaps and dump trucks"><figcaption>Quarry in Sector 12</figcaption></figure>
-        <figure class="d"><img loading="lazy" src="img/breach-laststand.webp" width="1200" height="676" alt="A burning barrel on empty ground beside a storage tank at sunset"><figcaption>Camp Oakridge</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="copy">
-        <h3>BMW M4 body kits</h3>
-        <p>Three kits for one car, headed for Assetto Corsa: a horned demon build, a low stance build and a Tokyo street build. The base car is a model from BlendSwap.</p>
-      </div>
-      <div class="shots three">
-        <figure><img loading="lazy" src="img/m4-demon.webp" width="1200" height="700" alt="Black BMW M4 with red wheels, horns on the bonnet and a bat-wing spoiler"><figcaption>Demon</figcaption></figure>
-        <figure><img loading="lazy" src="img/m4-stance.webp" width="1200" height="700" alt="Grey BMW M4 sitting low on deep-dish mesh wheels"><figcaption>Stance</figcaption></figure>
-        <figure><img loading="lazy" src="img/m4-street.webp" width="1200" height="700" alt="Blue BMW M4 with a black bonnet, bronze wheels and Tokyo lettering"><figcaption>Street</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="copy">
-        <h3>Dash clusters for BeamNG.drive</h3>
-        <p>Working dashboards you can put on screen while you drive. Each one copies the look of an era, from 1960s ribbon speedos to modern electric cars, and reads live speed, revs, fuel and warning lights.</p>
-      </div>
-      <div class="shots two">
-        <figure><img loading="lazy" src="img/dash-jdm90.webp" width="1100" height="526" alt="White-faced dials with orange needles"><figcaption>1990s Japanese</figcaption></figure>
-        <figure><img loading="lazy" src="img/dash-digital80.webp" width="1100" height="526" alt="Green and amber digital dashboard reading 67 mph"><figcaption>1980s digital</figcaption></figure>
-        <figure><img loading="lazy" src="img/dash-muscle70.webp" width="1100" height="526" alt="Black muscle car dials with chrome rims"><figcaption>1970s muscle</figcaption></figure>
-        <figure><img loading="lazy" src="img/dash-super10.webp" width="1100" height="526" alt="Large yellow rev counter between two data panels"><figcaption>2010s supercar</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="copy">
-        <h3>Mud Fest</h3>
-        <p>Work on a community off-road track for Assetto Corsa by 420 Speed Tokers. I've been sharpening the terrain, shaping the trails and adding scripts for tyre ruts, mud that builds up on the car and a jet wash to clean it off.</p>
-      </div>
-      <div class="shots one">
-        <figure><img loading="lazy" src="img/ac-defender.webp" width="1600" height="900" alt="Muddy Land Rover Defender on a grassy forest trail"><figcaption>A Defender on one of the trails</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project tools" id="cannwyll">
-      <div class="copy">
-        <h3 lang="cy">Cannwyll y Meirw</h3>
-        <p>A Welsh folklore role-playing game that runs in the browser. You keep a tavern, a dead man pays with a cursed coin, and you end up carrying a talking giant's head to the sea.</p>
-        <p><a href="https://github.com/StrixEvo/dafarn-niwlog">See the code on GitHub</a></p>
-      </div>
-      <div class="shots one">
-        <figure><img loading="lazy" src="img/cannwyll.webp" width="560" height="600" alt="Title screen of Cannwyll y Meirw"><figcaption>Title screen</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project tools">
-      <div class="copy">
-        <h3>Windows tools</h3>
-        <p>Free to download, with the code open to read.</p>
-        <ul>
-          <li><a href="https://github.com/StrixEvo/PC-Optimizer">PC Optimizer</a> cleans up, speeds up and repairs Windows. Every change is backed up and can be undone. It's in English and Welsh.</li>
-          <li><a href="https://github.com/StrixEvo/CleanDesk">CleanDesk</a> clears temp files, but only from places on a hand-checked safe list.</li>
-          <li><a href="https://github.com/StrixEvo/MemTrim">MemTrim</a> frees up memory using the two methods that work, and skips the rest.</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure><img loading="lazy" src="img/tool-memtrim.webp" width="480" height="700" alt="MemTrim window showing memory use"><figcaption>MemTrim</figcaption></figure>
-      </div>
-    </article>
-  </section>
-
-  <section id="games" aria-labelledby="games-h">
-    <h2 id="games-h">Games I play</h2>
-    <p class="lead">Mostly anything with wheels. These are my own screenshots.</p>
-    <div class="shots games">
-      <figure class="wide"><img loading="lazy" src="img/bng-rear.webp" width="1400" height="656" alt="Camouflaged car sliding on a frozen lake with blue flame from the exhaust"><figcaption>BeamNG.drive</figcaption></figure>
-      <figure><img loading="lazy" src="img/ac-hill.webp" width="1200" height="676" alt="Off-roader climbing a steep green hillside"><figcaption>Assetto Corsa</figcaption></figure>
-      <figure><img loading="lazy" src="img/acod-ship.webp" width="1200" height="676" alt="Two Greek ships side by side at sunset"><figcaption>Assassin's Creed Odyssey</figcaption></figure>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="name">
+    <div class="cars">
+      <picture data-kit="demon" class="on">
+        <source media="(max-width: 759px)" srcset="img/neon-demon-tall.webp" width="1200" height="1240">
+        <img src="img/neon-demon-wide.webp" width="1920" height="1080" alt="BMW M4 with the Demon kit, in a dark garage lit by coloured strip lights" fetchpriority="high">
+      </picture>
+      <picture data-kit="stance">
+        <source media="(max-width: 759px)" srcset="img/neon-stance-tall.webp" width="1200" height="1240">
+        <img src="img/neon-stance-wide.webp" width="1920" height="1080" alt="BMW M4 with the Stance kit, in a dark garage lit by coloured strip lights" decoding="async">
+      </picture>
+      <picture data-kit="street">
+        <source media="(max-width: 759px)" srcset="img/neon-street-tall.webp" width="1200" height="1240">
+        <img src="img/neon-street-wide.webp" width="1920" height="1080" alt="BMW M4 with the Street kit, in a dark garage lit by coloured strip lights" decoding="async">
+      </picture>
     </div>
-    <p class="also">Also on the go: iRacing, Euro Truck Simulator 2, Rainbow Six Siege and Call of Duty.</p>
+    <div class="title">
+      <h1 id="name">Strix</h1>
+      <p>Car mods, game worlds and Windows tools, built in a very bright garage.</p>
+    </div>
+    <div class="panel">
+      <div class="infos" aria-live="polite">
+        <div data-kit="demon" class="on">
+          <p class="kit">Demon</p>
+          <p>Black and crimson. Horns, teeth and a bat-wing.</p>
+          <dl><div><dt>Front tyres</dt><dd>275 mm</dd></div><div><dt>Rear tyres</dt><dd>315 mm</dd></div><div><dt>Wheels</dt><dd>Red five-spoke</dd></div></dl>
+        </div>
+        <div data-kit="stance">
+          <p class="kit">Stance</p>
+          <p>Plain grey and very low, widened over deep-dish wheels.</p>
+          <dl><div><dt>Front tyres</dt><dd>255 mm</dd></div><div><dt>Rear tyres</dt><dd>290 mm</dd></div><div><dt>Wheels</dt><dd>Deep-dish mesh</dd></div></dl>
+        </div>
+        <div data-kit="street">
+          <p class="kit">Street</p>
+          <p>Blue, black bonnet, big wing and Tokyo lettering.</p>
+          <dl><div><dt>Front tyres</dt><dd>265 mm</dd></div><div><dt>Rear tyres</dt><dd>295 mm</dd></div><div><dt>Wheels</dt><dd>Bronze six-spoke</dd></div></dl>
+        </div>
+      </div>
+      <div class="picker" role="group" aria-label="Choose a car"><button type="button" data-kit="demon" aria-pressed="true">Demon</button><button type="button" data-kit="stance" aria-pressed="false">Stance</button><button type="button" data-kit="street" aria-pressed="false">Street</button></div>
+    </div>
   </section>
+
+  <section class="bays" id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">In the garage</h2>
+    <ul role="list">
+      <li><a class="led" href="#sector-breach"><span><img loading="lazy" src="img/breach-gate.webp" srcset="img/breach-gate-800.webp 800w, img/breach-gate.webp 1920w" sizes="(min-width: 760px) 62vw, 92vw" width="1920" height="1080" alt=""><strong>Sector Breach</strong><small>Zombie survival game</small><em>In progress</em></span></a></li>
+      <li><a class="led" href="#m4"><span><img loading="lazy" src="img/neon-street-rear.webp" srcset="img/neon-street-rear-800.webp 800w, img/neon-street-rear.webp 1500w" sizes="(min-width: 760px) 31vw, 46vw" width="1500" height="940" alt=""><strong>BMW M4 kits</strong><small>Assetto Corsa</small><em>In progress</em></span></a></li>
+      <li><a class="led" href="#dashes"><span><img loading="lazy" src="img/scene-dash.webp" srcset="img/scene-dash-800.webp 800w, img/scene-dash.webp 1920w" sizes="(min-width: 760px) 31vw, 46vw" width="1920" height="1080" alt=""><strong>Dash clusters</strong><small>BeamNG.drive mod</small><em>In progress</em></span></a></li>
+      <li><a class="led" href="#mud-fest"><span><img loading="lazy" src="img/ac-defender.webp" srcset="img/ac-defender-800.webp 800w, img/ac-defender.webp 1600w" sizes="(min-width: 760px) 31vw, 46vw" width="1600" height="900" alt=""><strong>Mud Fest</strong><small>Off-road track</small><em>In progress</em></span></a></li>
+      <li><a class="led" href="#cannwyll"><span><img loading="lazy" src="img/cannwyll.webp" width="560" height="600" alt=""><strong lang="cy">Cannwyll y Meirw</strong><small>Welsh folklore game</small><em>Code on GitHub</em></span></a></li>
+      <li><a class="led" href="#tools"><span><img loading="lazy" src="img/tool-memtrim.webp" width="480" height="700" alt=""><strong>Windows tools</strong><small>Three free apps</small><em>Ready to download</em></span></a></li>
+      <li><a class="led" href="#games"><span><img loading="lazy" src="img/bng-rear.webp" srcset="img/bng-rear-800.webp 800w, img/bng-rear.webp 1400w" sizes="(min-width: 760px) 62vw, 92vw" width="1400" height="656" alt=""><strong>Games I play</strong><small>My own screenshots</small><em>BeamNG, Assetto Corsa and more</em></span></a></li>
+      <li><a class="led" href="#setup"><span><img loading="lazy" src="img/scene-garage.webp" srcset="img/scene-garage-800.webp 800w, img/scene-garage.webp 1920w" sizes="(min-width: 760px) 31vw, 46vw" width="1920" height="1080" alt=""><strong>Setup</strong><small>The PC behind it</small><em>Two monitors, one graphics card</em></span></a></li>
+    </ul>
+  </section>
+
+  <article class="view" id="sector-breach" aria-labelledby="sector-breach-h">
+    <header class="scene">
+      <img loading="lazy" src="img/breach-gate.webp" alt="" style="object-position: 36% 50%">
+      <div>
+        <h2 id="sector-breach-h" tabindex="-1">Sector Breach</h2>
+        <p>A blocky zombie survival game set across three maps, from one army camp to a whole county.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="intro">
+        <p>The plan is to scavenge, patch yourself up, board up windows and get broken vehicles running again. It isn't playable yet: the worlds are being built in Blender first, then they go into Unreal Engine 5.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Made with</dt><dd>Blender and Python</dd></div>
+        <div><dt>Going into</dt><dd>Unreal Engine 5</dd></div>
+        <div><dt>Zombies</dt><dd>14 types, from shamblers to a mutant boss</dd></div>
+        <div><dt>Status</dt><dd>Building the maps</dd></div>
+      </dl>
+
+      <section class="map">
+        <div>
+          <h3>Camp Oakridge</h3>
+          <p>The first map, and where you learn to play. It's a fenced army outpost in the woods with barracks, an armoury, a medical ward and a motor pool. You'll pick up each skill by walking the camp, without long pop-ups to read.</p>
+        </div>
+        <div class="shots two">
+          <figure class="f-breach-truck"><a class="zoom" href="img/breach-truck.webp"><img loading="lazy" decoding="async" src="img/breach-truck.webp" srcset="img/breach-truck-800.webp 800w, img/breach-truck.webp 1300w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1300" height="732" alt="Six-wheeled army truck parked on open ground at dusk"></a><figcaption>Motor pool truck</figcaption></figure>
+          <figure class="f-breach-triage"><a class="zoom" href="img/breach-triage.webp"><img loading="lazy" decoding="async" src="img/breach-triage.webp" srcset="img/breach-triage-800.webp 800w, img/breach-triage.webp 1300w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1300" height="732" alt="Flat-roofed medical building with a red cross and floodlights, seen from above"></a><figcaption>Quarantine triage</figcaption></figure>
+          <figure class="f-breach-laststand"><a class="zoom" href="img/breach-laststand.webp"><img loading="lazy" decoding="async" src="img/breach-laststand.webp" srcset="img/breach-laststand-800.webp 800w, img/breach-laststand.webp 1200w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1200" height="676" alt="A burning barrel on empty ground beside a storage tank at sunset"></a><figcaption>Last stand by the fuel tanks</figcaption></figure>
+          <figure class="f-breach-creek"><a class="zoom" href="img/breach-creek.webp"><img loading="lazy" decoding="async" src="img/breach-creek.webp" srcset="img/breach-creek-800.webp 800w, img/breach-creek.webp 1300w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1300" height="732" alt="Dark creek with reeds, boulders and trees reflected in the water"></a><figcaption>The creek outside the fence</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="map">
+        <div>
+          <h3>Sector 07</h3>
+          <p>A coastal city sealed off behind a wall. It has a downtown, a harbour, a river with broken bridges, and highways and rail running through it.</p>
+        </div>
+        <div class="shots">
+          <figure class="f-breach-city"><a class="zoom" href="img/breach-city.webp"><img loading="lazy" decoding="async" src="img/breach-city.webp" srcset="img/breach-city-800.webp 800w, img/breach-city.webp 1600w" sizes="(min-width: 1100px) 62vw, 92vw" width="1600" height="900" alt="Aerial view of a coastal city with rivers, bridges, tower blocks and mountains behind"></a><figcaption>The whole city from the air</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="map">
+        <div>
+          <h3>Sector 12</h3>
+          <p>The open world, planned at 7 by 5 km. The land, water and quarry are built so far. Farmland, an airfield and a state park are still to come.</p>
+          <p class="credit">Quarry machines, changed from the originals: <a href="https://blendswap.com/blend/28162">Excavator</a> by KurtisC, <a href="https://blendswap.com/blend/16886">Mining Haul Truck</a> by MattBeker, <a href="https://blendswap.com/blend/16300">Wheel Loader</a> by shivraj and <a href="https://blendswap.com/blend/3864">Simple BullDozer</a> by SONGKRO, all under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+        <div class="shots two lead">
+          <figure class="f-breach-haulroad"><a class="zoom" href="img/breach-haulroad.webp"><img loading="lazy" decoding="async" src="img/breach-haulroad.webp" width="960" height="540" alt="Dusty road running down between high rock walls in a quarry"></a><figcaption>Quarry haul road</figcaption></figure>
+          <figure class="f-breach-highwall"><a class="zoom" href="img/breach-highwall.webp"><img loading="lazy" decoding="async" src="img/breach-highwall.webp" width="960" height="540" alt="Tall stepped rock face with a digger and dump truck at the bottom"></a><figcaption>The highwall</figcaption></figure>
+          <figure class="f-breach-quarry"><a class="zoom" href="img/breach-quarry.webp"><img loading="lazy" decoding="async" src="img/breach-quarry.webp" width="960" height="540" alt="Quarry machinery with conveyor belts, gravel heaps and dump trucks"></a><figcaption>Crushing plant</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="map">
+        <div>
+          <h3>Zombies and screens</h3>
+          <p>All 14 zombies are low-poly models, and most share one set of moves, including a walk, run and lunge. The menus are early designs under an old working title, Holdout.</p>
+        </div>
+        <div class="shots mixed">
+          <figure class="f-breach-zombie"><a class="zoom" href="img/breach-zombie.webp"><img loading="lazy" decoding="async" src="img/breach-zombie.webp" width="700" height="900" alt="Blocky zombie soldier in a torn camouflage uniform and helmet"></a><figcaption>Outpost guard</figcaption></figure>
+          <figure class="f-breach-menu"><a class="zoom" href="img/breach-menu.webp"><img loading="lazy" decoding="async" src="img/breach-menu.webp" srcset="img/breach-menu-800.webp 800w, img/breach-menu.webp 1400w" sizes="(min-width: 1100px) 35vw, (min-width: 760px) 52vw, 92vw" width="1400" height="788" alt="Main menu reading Holdout, over a ruined city block"></a><figcaption>Main menu</figcaption></figure>
+          <figure class="f-breach-inventory"><a class="zoom" href="img/breach-inventory.webp"><img loading="lazy" decoding="async" src="img/breach-inventory.webp" srcset="img/breach-inventory-800.webp 800w, img/breach-inventory.webp 1400w" sizes="(min-width: 1100px) 35vw, (min-width: 760px) 52vw, 92vw" width="1400" height="788" alt="Inventory screen with a grid of supplies and details for a medkit"></a><figcaption>Inventory</figcaption></figure>
+        </div>
+      </section>
+    
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#m4"><img loading="lazy" src="img/neon-street-rear.webp" srcset="img/neon-street-rear-800.webp 800w, img/neon-street-rear.webp 1500w" sizes="100vw" width="1500" height="940" alt=""><span>Next up <strong>BMW M4 body kits</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="m4" aria-labelledby="m4-h">
+    <header class="scene">
+      <img loading="lazy" src="img/neon-street-rear.webp" alt="" style="object-position: 50% 60%">
+      <div>
+        <h2 id="m4-h" tabindex="-1">BMW M4 body kits</h2>
+        <p>One car, three builds, parked under my own strip lights.</p>
+      </div>
+    </header>
+    <div class="body m4">
+    <div class="intro">
+      <p>All three are being set up to drive in Assetto Corsa. The base car is <a href="https://blendswap.com/blend/16463">BMW M4 F82</a> by CuRvEmAsTeR, used and changed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Made with</dt><dd>Blender</dd></div>
+      <div><dt>For</dt><dd>Assetto Corsa</dd></div>
+      <div><dt>Status</dt><dd>Built, still to be tested in the game</dd></div>
+    </dl>
+    <div class="kits">
+      <section>
+        <h3>Demon</h3>
+        <p>Black and crimson, with riveted arches, horns on the bonnet, teeth in the grille and a bat-wing spoiler.</p>
+        <div class="shots two">
+          <figure class="f-neon-demon-wide"><a class="zoom" href="img/neon-demon-wide.webp"><img loading="lazy" decoding="async" src="img/neon-demon-wide.webp" srcset="img/neon-demon-wide-800.webp 800w, img/neon-demon-wide.webp 1920w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1920" height="1080" alt="The Demon BMW M4 from the front in a dark garage lit by coloured strip lights"></a><figcaption>Front</figcaption></figure>
+          <figure class="f-neon-demon-rear"><a class="zoom" href="img/neon-demon-rear.webp"><img loading="lazy" decoding="async" src="img/neon-demon-rear.webp" srcset="img/neon-demon-rear-800.webp 800w, img/neon-demon-rear.webp 1500w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1500" height="940" alt="The Demon BMW M4 from behind in a dark garage lit by coloured strip lights"></a><figcaption>Rear</figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h3>Stance</h3>
+        <p>Plain grey and very low. The bodywork itself is widened to sit over deep-dish mesh wheels.</p>
+        <div class="shots two">
+          <figure class="f-neon-stance-wide"><a class="zoom" href="img/neon-stance-wide.webp"><img loading="lazy" decoding="async" src="img/neon-stance-wide.webp" srcset="img/neon-stance-wide-800.webp 800w, img/neon-stance-wide.webp 1920w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1920" height="1080" alt="The Stance BMW M4 from the front in a dark garage lit by coloured strip lights"></a><figcaption>Front</figcaption></figure>
+          <figure class="f-neon-stance-rear"><a class="zoom" href="img/neon-stance-rear.webp"><img loading="lazy" decoding="async" src="img/neon-stance-rear.webp" srcset="img/neon-stance-rear-800.webp 800w, img/neon-stance-rear.webp 1500w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1500" height="940" alt="The Stance BMW M4 from behind in a dark garage lit by coloured strip lights"></a><figcaption>Rear</figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h3>Street</h3>
+        <p>Blue with a black bonnet, bronze six-spokes, a big wing and Tokyo lettering down the side.</p>
+        <div class="shots two">
+          <figure class="f-neon-street-wide"><a class="zoom" href="img/neon-street-wide.webp"><img loading="lazy" decoding="async" src="img/neon-street-wide.webp" srcset="img/neon-street-wide-800.webp 800w, img/neon-street-wide.webp 1920w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1920" height="1080" alt="The Street BMW M4 from the front in a dark garage lit by coloured strip lights"></a><figcaption>Front</figcaption></figure>
+          <figure class="f-neon-street-rear"><a class="zoom" href="img/neon-street-rear.webp"><img loading="lazy" decoding="async" src="img/neon-street-rear.webp" srcset="img/neon-street-rear-800.webp 800w, img/neon-street-rear.webp 1500w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1500" height="940" alt="The Street BMW M4 from behind in a dark garage lit by coloured strip lights"></a><figcaption>Rear</figcaption></figure>
+        </div>
+      </section>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#dashes"><img loading="lazy" src="img/scene-dash.webp" srcset="img/scene-dash-800.webp 800w, img/scene-dash.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""><span>Next up <strong>Dash clusters</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="dashes" aria-labelledby="dashes-h">
+    <header class="scene">
+      <img loading="lazy" src="img/scene-dash.webp" alt="" style="object-position: 50% 40%">
+      <div>
+        <h2 id="dashes-h" tabindex="-1">Dash clusters</h2>
+        <p>Dashboards from every decade since the 1960s, working live on your screen.</p>
+      </div>
+    </header>
+    <div class="body">
+    <div class="intro">
+      <p>Pick a style to suit the car. The needles read speed, revs, fuel, temperature and boost from the game. I'm still checking the warning lights on different cars.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Made with</dt><dd>JavaScript</dd></div>
+      <div><dt>For</dt><dd>BeamNG.drive</dd></div>
+      <div><dt>Styles</dt><dd>11 so far, 9 shown here</dd></div>
+      <div><dt>Status</dt><dd>Testing, with more styles planned</dd></div>
+    </dl>
+    <div class="dashwall">
+      <div class="led screen"><img loading="lazy" src="img/dash-tuner00.webp" width="1100" height="526" alt="Large black rev counter with small gauges beside it"></div>
+      <div class="chips" role="group" aria-label="Choose a dashboard"><a href="img/dash-classic60.webp" data-alt="Wide ribbon speedo with three round dials below">1960s ribbon</a><a href="img/dash-muscle70.webp" data-alt="Black muscle car dials with chrome rims">1970s muscle</a><a href="img/dash-digital80.webp" data-alt="Green and amber digital dashboard reading 67 mph">1980s digital</a><a href="img/dash-euro86.webp" data-alt="Three black dials with thin orange needles">1980s European</a><a href="img/dash-jdm90.webp" data-alt="White-faced dials with orange needles">1990s Japanese</a><a href="img/dash-tuner00.webp" data-alt="Large black rev counter with small gauges beside it" aria-current="true">2000s tuner</a><a href="img/dash-super10.webp" data-alt="Large yellow rev counter between two data panels">2010s supercar</a><a href="img/dash-hyper20.webp" data-alt="Thin white rev bar above a large 67 mph reading">2020s hypercar</a><a href="img/dash-ev20.webp" data-alt="Minimal ring display reading 67 mph with a battery bar">2020s electric</a></div>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#mud-fest"><img loading="lazy" src="img/ac-defender.webp" srcset="img/ac-defender-800.webp 800w, img/ac-defender.webp 1600w" sizes="100vw" width="1600" height="900" alt=""><span>Next up <strong>Mud Fest</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="mud-fest" aria-labelledby="mud-fest-h">
+    <header class="scene">
+      <img loading="lazy" src="img/ac-defender.webp" alt="" style="object-position: 45% 50%">
+      <div>
+        <h2 id="mud-fest-h" tabindex="-1">Mud Fest</h2>
+        <p>Making a muddy off-road track muddier.</p>
+      </div>
+    </header>
+    <div class="body">
+    <div class="intro">
+      <p>Mud Fest is a community track for Assetto Corsa by 420 Speed Tokers, and I'm helping to improve it. So far that means:</p>
+      <ul>
+        <li>sharper ground textures for the grass, mud and leaf litter</li>
+        <li>smoother trails that join up into one network</li>
+        <li>dry stone walls, signposts and new props</li>
+        <li>mud that builds up on your car and a jet wash to get it off, both still being tested</li>
+      </ul>
+    </div>
+    <dl class="facts">
+      <div><dt>Made with</dt><dd>Blender, Python and Lua</dd></div>
+      <div><dt>For</dt><dd>Assetto Corsa</dd></div>
+      <div><dt>Status</dt><dd>Being tested</dd></div>
+    </dl>
+    <div class="shots two wide lead">
+      <figure class="f-ac-defender"><a class="zoom" href="img/ac-defender.webp"><img loading="lazy" decoding="async" src="img/ac-defender.webp" srcset="img/ac-defender-800.webp 800w, img/ac-defender.webp 1600w" sizes="92vw" width="1600" height="900" alt="Muddy Land Rover Defender on a grassy forest trail"></a><figcaption>A Defender on one of the trails</figcaption></figure>
+      <figure class="f-mud-hairpin"><a class="zoom" href="img/mud-hairpin.webp"><img loading="lazy" decoding="async" src="img/mud-hairpin.webp" srcset="img/mud-hairpin-800.webp 800w, img/mud-hairpin.webp 1300w" sizes="(min-width: 760px) 45vw, 92vw" width="1300" height="866" alt="Rutted muddy hairpin lined with yellow arrow signs"></a><figcaption>Hairpin, seen in Blender</figcaption></figure>
+      <figure class="f-mud-wall"><a class="zoom" href="img/mud-wall.webp"><img loading="lazy" decoding="async" src="img/mud-wall.webp" srcset="img/mud-wall-800.webp 800w, img/mud-wall.webp 1300w" sizes="(min-width: 760px) 45vw, 92vw" width="1300" height="866" alt="Dry stone walls along a muddy corner"></a><figcaption>New dry stone walls, seen in Blender</figcaption></figure>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#cannwyll"><span class="candle" aria-hidden="true"></span><span>Next up <strong lang="cy">Cannwyll y Meirw</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="cannwyll" aria-labelledby="cannwyll-h">
+    <header class="scene">
+      <span class="candle" aria-hidden="true"></span>
+      <div>
+        <h2 id="cannwyll-h" lang="cy" tabindex="-1">Cannwyll y Meirw</h2>
+        <p>The Corpse Candle: a Welsh folklore game that runs in a browser.</p>
+      </div>
+    </header>
+    <div class="body side">
+    <div class="intro">
+      <p>You keep a tavern at the edge of the world. One foggy night a dead man pays with a cursed coin and hands you the talking head of a giant king, <span lang="cy">Brân</span>. You have to carry it west to the sea before winter's eve.</p>
+      <p>Fights are turn-based. You attack, block or cast <span lang="cy">awen</span>, a kind of poetic magic, and there are two bosses along the road. There's no online version to play yet, but the code is all there.</p>
+      <p><a class="button" href="https://github.com/StrixEvo/dafarn-niwlog">See the code on GitHub</a></p>
+    </div>
+    <div class="shots">
+      <figure class="f-cannwyll"><a class="zoom" href="img/cannwyll.webp"><img loading="lazy" decoding="async" src="img/cannwyll.webp" width="560" height="600" alt="A lit candle above the game&#x27;s name, a short introduction and a button to begin"></a><figcaption>Title screen</figcaption></figure>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#tools"><img loading="lazy" src="img/scene-garage.webp" srcset="img/scene-garage-800.webp 800w, img/scene-garage.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""><span>Next up <strong>Windows tools</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="tools" aria-labelledby="tools-h">
+    <header class="scene">
+      <img loading="lazy" src="img/scene-garage.webp" alt="" style="object-position: 50% 50%">
+      <div>
+        <h2 id="tools-h" tabindex="-1">Windows tools</h2>
+        <p>Three small, free apps for looking after a Windows PC.</p>
+      </div>
+    </header>
+    <div class="body side">
+    <div class="intro">
+      <ul class="apps" role="list">
+        <li><h3>PC Optimizer</h3><p>Cleans up, speeds up and repairs Windows. Service, startup and privacy changes can be undone. Deleted files and removed apps can't. It's in English, with a draft Welsh version.</p><a class="button" href="https://github.com/StrixEvo/PC-Optimizer/releases/latest" aria-label="Download PC Optimizer">Download</a> <a href="https://github.com/StrixEvo/PC-Optimizer" aria-label="PC Optimizer code">Code</a></li>
+        <li><h3>CleanDesk</h3><p>Clears temp and cache files. The main clean only touches places on a hand-checked safe list, and game caches go only if you tick them.</p><a class="button" href="https://github.com/StrixEvo/CleanDesk/releases/latest" aria-label="Download CleanDesk">Download</a> <a href="https://github.com/StrixEvo/CleanDesk" aria-label="CleanDesk code">Code</a></li>
+        <li><h3>MemTrim</h3><p>Frees up memory by trimming idle programs and clearing Windows' standby cache. No fake progress bars.</p><a class="button" href="https://github.com/StrixEvo/MemTrim/releases/latest" aria-label="Download MemTrim">Download</a> <a href="https://github.com/StrixEvo/MemTrim" aria-label="MemTrim code">Code</a></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="f-tool-memtrim"><a class="zoom" href="img/tool-memtrim.webp"><img loading="lazy" decoding="async" src="img/tool-memtrim.webp" width="480" height="700" alt="Dark window with a dial reading 58% free memory and an orange Clean memory button"></a><figcaption>MemTrim</figcaption></figure>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#games"><img loading="lazy" src="img/bng-rear.webp" srcset="img/bng-rear-800.webp 800w, img/bng-rear.webp 1400w" sizes="100vw" width="1400" height="656" alt=""><span>Next up <strong>Games I play</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="games" aria-labelledby="games-h">
+    <header class="scene">
+      <img loading="lazy" src="img/bng-rear.webp" alt="" style="object-position: 62% 50%">
+      <div>
+        <h2 id="games-h" tabindex="-1">Games I play</h2>
+        <p>Mostly anything with wheels. These are my own screenshots.</p>
+      </div>
+    </header>
+    <div class="games">
+    <section class="game">
+      <div><h3>BeamNG.drive</h3><p>The one I make dash clusters for. Best played on ice, apparently.</p></div>
+      <div class="shots two lead">
+        <figure class="f-bng-rear"><a class="zoom" href="img/bng-rear.webp"><img loading="lazy" decoding="async" src="img/bng-rear.webp" srcset="img/bng-rear-800.webp 800w, img/bng-rear.webp 1400w" sizes="(min-width: 1100px) 62vw, 92vw" width="1400" height="656" alt="Camouflaged car sliding on a frozen lake with blue flame from the exhaust"></a><figcaption>Flames on the frozen lake</figcaption></figure>
+        <figure class="f-bng-front"><a class="zoom" href="img/bng-front.webp"><img loading="lazy" decoding="async" src="img/bng-front.webp" srcset="img/bng-front-800.webp 800w, img/bng-front.webp 1400w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1400" height="656" alt="The same car from the front, turning on blue ice with mountains behind"></a><figcaption>Same car, other end</figcaption></figure>
+        <figure class="f-bng-jump"><a class="zoom" href="img/bng-jump.webp"><img loading="lazy" decoding="async" src="img/bng-jump.webp" srcset="img/bng-jump-800.webp 800w, img/bng-jump.webp 1400w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1400" height="656" alt="The car in mid-air above a snowy bank"></a><figcaption>Not a planned landing</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="game">
+      <div><h3>Assetto Corsa</h3><p>Where the M4 kits and Mud Fest end up.</p></div>
+      <div class="shots two">
+        <figure class="f-ac-hill"><a class="zoom" href="img/ac-hill.webp"><img loading="lazy" decoding="async" src="img/ac-hill.webp" srcset="img/ac-hill-800.webp 800w, img/ac-hill.webp 1200w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1200" height="676" alt="Off-roader climbing a steep green hillside"></a><figcaption>Climbing at Mud Fest</figcaption></figure>
+        <figure class="f-mud-cab"><a class="zoom" href="img/mud-cab.webp"><img loading="lazy" decoding="async" src="img/mud-cab.webp" srcset="img/mud-cab-800.webp 800w, img/mud-cab.webp 1300w" sizes="(min-width: 1100px) 30vw, (min-width: 760px) 45vw, 92vw" width="1300" height="732" alt="View over the bonnet towards a grassy trail with logs beside it"></a><figcaption>From the driver's seat</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="game">
+      <div><h3>Assassin's Creed Odyssey</h3><p>The one without wheels.</p></div>
+      <div class="shots">
+        <figure class="f-acod-ship"><a class="zoom" href="img/acod-ship.webp"><img loading="lazy" decoding="async" src="img/acod-ship.webp" srcset="img/acod-ship-800.webp 800w, img/acod-ship.webp 1200w" sizes="(min-width: 1100px) 62vw, 92vw" width="1200" height="676" alt="Two Greek ships side by side at sunset"></a><figcaption>About to board</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="game">
+      <div><h3>Also installed</h3></div>
+      <ul class="also">
+        <li>iRacing</li>
+        <li>Euro Truck Simulator 2</li>
+        <li>Rainbow Six Siege</li>
+        <li>Call of Duty</li>
+      </ul>
+    </section>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#setup"><img loading="lazy" src="img/scene-garage.webp" srcset="img/scene-garage-800.webp 800w, img/scene-garage.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""><span>Next up <strong>Setup</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
+  <article class="view" id="setup" aria-labelledby="setup-h">
+    <header class="scene">
+      <img loading="lazy" src="img/scene-garage.webp" alt="" style="object-position: 20% 50%">
+      <div>
+        <h2 id="setup-h" tabindex="-1">Setup</h2>
+        <p>The PC all of this gets made on, and played on.</p>
+      </div>
+    </header>
+    <div class="setup">
+    <div class="cols">
+      <div>
+        <h3>The PC</h3>
+        <dl class="spec">
+          <div><dt>Processor</dt><dd>AMD Ryzen 5 5600X</dd></div>
+          <div><dt>Graphics</dt><dd>AMD Radeon RX 6700 XT, 12 GB</dd></div>
+          <div><dt>Memory</dt><dd>32 GB</dd></div>
+          <div><dt>Monitors</dt><dd>Two BenQ 27-inch, 1080p at 100 Hz</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>What I use</h3>
+        <dl class="spec">
+          <div><dt>3D work</dt><dd>Blender</dd></div>
+          <div><dt>Code</dt><dd>VS Code, with Python, JavaScript, Lua and PowerShell</dd></div>
+          <div><dt>Next up</dt><dd>Unreal Engine 5</dd></div>
+        </dl>
+      </div>
+    </div>
+  
+    </div>
+    <nav class="next" aria-label="More">
+      <a href="#sector-breach"><img loading="lazy" src="img/breach-gate.webp" srcset="img/breach-gate-800.webp 800w, img/breach-gate.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""><span>Next up <strong>Sector Breach</strong></span></a>
+      <a class="button" href="#projects">Back to the garage</a>
+    </nav>
+  </article>
+
 </main>
 
 <footer>
-  <p>More of my work is on <a href="https://github.com/StrixEvo">GitHub as StrixEvo</a>.</p>
-  <p class="small">Game names and screenshots belong to their owners.</p>
+  <p class="sign">Strix</p>
+  <p>More of my work is on <a href="https://github.com/StrixEvo">GitHub</a>. Game names and in-game pictures belong to their owners. This is a fan and hobby site, not connected to any of them.</p>
 </footer>
 
-<div class="dial" aria-hidden="true">
-  <svg viewBox="0 0 200 200">
-    <circle cx="100" cy="100" r="97" fill="#17232f"/>
-    <circle cx="100" cy="100" r="92" fill="#f3f5f2"/>
-    <g id="ticks"></g>
-    <text x="100" y="142" text-anchor="middle" font-size="15">mph</text>
-    <g id="needle"><path d="M97 112 99 24h2l2 88z" fill="#ee4422"/></g>
-    <circle cx="100" cy="100" r="10" fill="#17232f"/>
-  </svg>
-</div>
-<script src="dial.js"></script>
+<div class="shutter" aria-hidden="true"></div>
+
+<dialog class="viewer" aria-label="Picture viewer" aria-describedby="viewer-text">
+  <img alt="">
+  <p id="viewer-text" aria-live="polite" aria-atomic="true"></p>
+  <div>
+    <button type="button" data-step="-1">Previous</button>
+    <button type="button" data-step="1">Next</button>
+    <button type="button" data-close>Close</button>
+  </div>
+</dialog>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
