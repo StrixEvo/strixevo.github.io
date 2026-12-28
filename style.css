@@ -1,0 +1,82 @@
+:root {
+  --night: #17232f;
+  --deep: #101a24;
+  --ice: #e6eef4;
+  --mist: #a9bccb;
+  --blue: #7db4ff;
+  --needle: #ee4422;
+  --gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --din: Bahnschrift, "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); }
+body { margin: 0; color: var(--ice); font: 400 1.0625rem/1.6 var(--body); }
+img { display: block; width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 0.2em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--din); font-weight: 700; line-height: 1; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 62ch; }
+.skip { position: absolute; left: -999px; z-index: 5; background: #fff; color: var(--night); padding: 0.6rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: var(--deep); }
+.hero-img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 28% 50%; filter: brightness(1.25); }
+.hero::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--night)); }
+.hero nav, .hero-text { position: relative; z-index: 1; padding: 1.5rem var(--edge); }
+.hero nav { display: flex; gap: 1.75rem; justify-content: flex-end; font-family: var(--din); font-size: 1.125rem; }
+.hero nav a { color: #fff; text-decoration: none; padding: 0.35rem 0; }
+.hero nav a:hover { text-decoration: underline; }
+.hero-text { padding-bottom: clamp(2rem, 6vh, 4rem); }
+h1 { font-size: clamp(6rem, 24vw, 21rem); line-height: 0.8; letter-spacing: -0.045em; margin-left: -0.04em; color: #fff; }
+.hero-text p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45; max-width: 36ch; margin: 1.75rem 0 0; }
+
+main > section { padding: clamp(4rem, 9vw, 8rem) var(--edge) 0; }
+h2 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+
+.project { margin-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
+.copy { margin-bottom: 1.75rem; }
+.copy p, .copy li { color: var(--mist); }
+.copy ul { padding: 0; margin: 1.5rem 0 0; list-style: none; max-width: 62ch; }
+.copy li + li { margin-top: 1rem; }
+.copy li a { font-family: var(--din); font-size: 1.2rem; }
+
+figure { margin: 0; min-width: 0; }
+figcaption { font-size: 0.9375rem; color: var(--mist); padding-top: 0.5rem; }
+.shots { display: grid; gap: calc(var(--gap) * 1.4) var(--gap); }
+
+@media (min-width: 760px) {
+  .two { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .breach { grid-template-columns: repeat(12, 1fr); align-items: start; }
+  .breach .a { grid-column: 1 / 9; }
+  .breach .b { grid-column: 9 / 13; }
+  .breach .c { grid-column: 1 / 7; }
+  .breach .d { grid-column: 7 / 13; }
+  .breach .a img { aspect-ratio: 16 / 9.4; object-fit: cover; }
+  .breach .b img { aspect-ratio: 8 / 9.6; object-fit: cover; }
+  .games { grid-template-columns: 1fr 1fr; }
+  .games .wide { grid-column: 1 / -1; }
+  .tools { display: grid; grid-template-columns: 1fr minmax(200px, 420px); gap: clamp(2rem, 6vw, 6rem); }
+}
+@media (min-width: 1100px) {
+  .project:not(.tools) .copy { display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--gap); }
+  .project:not(.tools) .copy > * { grid-column: 2; }
+  .project:not(.tools) .copy h3 { grid-column: 1; grid-row: 1 / span 3; }
+}
+
+.lead { margin: 1.25rem 0 2rem; color: var(--mist); }
+.also { margin-top: 2rem; font-size: 1.125rem; }
+footer { margin-top: clamp(4rem, 9vw, 8rem); padding: 3rem var(--edge) 4rem; background: var(--deep); }
+.small { color: var(--mist); font-size: 0.9375rem; margin: 0; }
+
+/* Speedo: reads how fast the page is being scrolled */
+.dial { position: fixed; right: 1.5rem; bottom: 1.5rem; width: 148px; z-index: 3; pointer-events: none; display: none; transition: opacity 0.4s; }
+.dial.idle { opacity: 0; }
+.dial text { font-family: var(--din); fill: #17232f; }
+.dial #needle { transform-origin: 100px 100px; transform: rotate(-130deg); }
+@media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) { .dial { display: block; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
