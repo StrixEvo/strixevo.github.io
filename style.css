@@ -111,6 +111,22 @@ h1 { font-size: clamp(7rem, 21vw, 21rem); line-height: 0.74; letter-spacing: -0.
 .shots .plate em { margin-top: 0.7rem; padding: 0.15rem 0.9rem; border-radius: 6px; background: var(--led); background-size: 200% 100%; color: #08070c; font-style: normal; font-weight: 600; text-shadow: none; }
 .links { display: flex; flex-wrap: wrap; gap: 0.75rem 0; margin: 2rem 0 0; }
 
+/* iRacing licences, as passes on a lanyard */
+.passes-title { margin: clamp(3rem, 6vw, 5rem) 0 1.25rem; }
+.passes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.passes li { --c: 226 38 52; position: relative; display: flex; flex-direction: column; padding: 2.75rem 1rem 1rem; border-radius: 14px; background: linear-gradient(165deg, rgb(var(--c) / 0.42), rgb(var(--c) / 0.1) 62%), var(--panel); box-shadow: inset 0 0 0 1px rgb(var(--c) / 0.75); }
+.passes .c { --c: 255 200 30; box-shadow: inset 0 0 0 2px rgb(var(--c)), 0 0 34px rgb(var(--c) / 0.32); }
+.passes li::before { content: ""; position: absolute; top: 0.9rem; left: 50%; width: 46px; height: 12px; transform: translateX(-50%); border-radius: 8px; background: var(--bg); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.3); }
+.passes h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.passes p { margin: 0; }
+.passes .class { font: 800 clamp(2.25rem, 3.4vw, 3rem)/1 var(--head); }
+.passes dl { margin: 1rem 0; }
+.passes dl div { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0; border-top: 1px solid rgb(255 255 255 / 0.18); }
+.passes dt { font-weight: 400; color: var(--mist); }
+.passes dd { font-weight: 600; }
+.passes .driver { margin-top: auto; font: 800 1.5rem/1 var(--head); }
+.asof { margin: 1rem 0 0; color: var(--mist); }
+
 /* Pages: with JavaScript, one shows at a time */
 .js .view, .js .in > :is(.hero, .bays) { display: none; }
 .js .view.on { display: block; }
@@ -118,8 +134,8 @@ h1 { font-size: clamp(7rem, 21vw, 21rem); line-height: 0.74; letter-spacing: -0.
 .scene > img { position: absolute; inset: 0; z-index: -2; height: 100%; object-fit: cover; }
 .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(5 4 8 / 0.92), rgb(5 4 8 / 0.25) 52%, transparent 75%); }
 .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: solid #000; border-width: var(--film) 0; }
-.scene h2 { font-size: clamp(4.25rem, 15vw, 14rem); line-height: 0.8; color: #fff; outline: 0; text-shadow: 0 0 28px rgb(var(--glow) / 0.8), 0 0 90px rgb(var(--glow) / 0.55); }
-.scene p { margin: 1.25rem 0 0; max-width: 34ch; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; font-weight: 600; }
+.scene h2 { padding-bottom: 0.13em; font-size: clamp(4.25rem, 15vw, 14rem); line-height: 0.8; color: #fff; outline: 0; text-shadow: 0 0 28px rgb(var(--glow) / 0.8), 0 0 90px rgb(var(--glow) / 0.55); }
+.scene p { position: relative; margin: 1.25rem 0 0; max-width: 34ch; text-wrap: balance; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; font-weight: 600; }
 .view.on .scene > img { animation: push 9s ease-out both; }
 .view.on .scene::after { animation: film 0.7s 0.1s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
 .view.on .scene h2 { animation: title 0.9s 0.5s ease-out backwards; }
@@ -214,6 +230,8 @@ footer p { margin: 0; }
 @media (max-width: 759px) {
   .bays li:nth-child(7) { grid-column: 1 / -1; }
   .bays.hub li:nth-child(7) { grid-column: auto; }
+  .passes { grid-template-columns: 1fr 1fr; }
+  .passes .c { grid-column: 1 / -1; }
   .js .menu { display: block; }
   .js .bar nav { display: none; }
   .js .bar nav.open { display: grid; position: absolute; inset: 100% 0 auto; padding: 0.5rem var(--edge) 1rem; background: var(--bg); box-shadow: 0 30px 60px #000; max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; }
@@ -231,6 +249,8 @@ footer p { margin: 0; }
   .f-tool-memtrim { max-width: 300px; }
 }
 @media (min-width: 760px) {
+  .scene.right > div { justify-self: end; text-align: right; }
+  .scene.right p { margin-left: auto; }
   .cars img { height: calc(100svh - var(--bar)); min-height: 560px; object-fit: cover; object-position: 72% 60%; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 7 12 / 0.82), transparent 46%), linear-gradient(0deg, rgb(8 7 12 / 0.7), transparent 30%); }
   .title, .panel { position: absolute; z-index: 1; left: var(--edge); }
